@@ -1,10 +1,30 @@
 # Meritkollen – ditt meritvärde och gymnasievalet
 
-A Skolappar app for åk 7–9 (no build step, no packages): five stations and a final quiz about the
-meritvärde, behörighet, the national programmes and how gymnasieantagningen works – tied to
-mathematics and social studies.
+Räkna ut ditt meritvärde, se vilka höjningar som ger mest, kolla behörigheten och förstå hur gymnasieantagningen fungerar.
+
+![Meritkollen – ditt meritvärde och gymnasievalet](https://www.skolappar.org/images/cbe67ecca6a0892bf4f06732d98c368c.png)
+
+**Spela:** https://meritkollen.skolappar.org · **På Skolappar:** [skolappar.org/app/meritkollen](https://www.skolappar.org/app/meritkollen) · öppen källkod (MIT)
+
+## Om appen
+
+Meritkollen tar gymnasievalet som utgångspunkt för matte och samhällskunskap i åk 7–9. Eleven ställer in egna eller påhittade betyg och ser meritvärdet räknas ut steg för steg: de 16 bästa plus moderna språk som 17:e betyg. I Vad händer om …? upptäcker eleven att F → E ger 10 poäng men varje annat steg bara 2,5 och hittar den snabbaste vägen till ett mål. Eleven kollar behörigheten till olika program, lär sig vart de 18 nationella programmen leder och ser i en påhittad antagning varför antagningspoängen ändras varje år. Allt eleven fyller i stannar på enheten.
+
+## Läroplanen
+
+Meritkollen följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 7–9 – Taluppfattning och tals användning:** Metoder för beräkningar med tal i bråk- och decimalform vid överslagsräkning, huvudräkning och skriftlig beräkning. Användning av digitala verktyg vid beräkningar. (MA.7-9.1.5)
+- **Matematik, åk 7–9 – Sannolikhet och statistik:** Lägesmått och spridningsmått samt hur de används för bedömning av resultat vid statistiska undersökningar. (MA.7-9.4.4)
+- **Matematik, åk 7–9 – Problemlösning:** Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder. (MA.7-9.6.1)
+- **Samhällskunskap, åk 7–9 – Samhällsresurser och fördelning:** Arbetsmarknadens och arbetslivets förändringar och villkor, till exempel med avseende på lönebildning, arbetsmiljö och arbetsrätt. (SH.7-9.2.4)
+
+## Om Skolappar
+
+Meritkollen är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Meritkollen körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Stations
+
 1. **Räknaren** – set your own (or invented) grades with steppers and see the meritvärde, the sum per
    grade and the mean per subject live. Challenge: grade values, a 16-grade card, the 17th grade
    (modern language), mean per subject, which meritvärde is impossible, a Kluring.
@@ -23,15 +43,8 @@ mathematics and social studies.
 Every station ends with "Det här kan du nu". Wrong answers get an explanation of that mistake; a missed
 task comes back once at the end of the round.
 
-## Curriculum (Lgr22)
-- MA.7-9.1.5 – Metoder för beräkningar med tal i bråk- och decimalform vid överslagsräkning, huvudräkning och skriftlig beräkning. Användning av digitala verktyg vid beräkningar.
-- MA.7-9.4.4 – Lägesmått och spridningsmått samt hur de används för bedömning av resultat vid statistiska undersökningar.
-- MA.7-9.6.1 – Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder.
-- SH.7-9.2.4 – Arbetsmarknadens och arbetslivets förändringar och villkor, till exempel med avseende på lönebildning, arbetsmiljö och arbetsrätt.
-
-Also in `curriculum.json`.
-
 ## Facts (source: Skolverket and gymnasieantagningen)
+
 - Grade values A 20, B 17,5, C 15, D 12,5, E 10, F 0.
 - Meritvärde = the 16 best grades (max 320) + modern language as språkval as a 17th grade (max 340).
 - Yrkesprogram: pass in Swedish/Swedish as a second language, English, mathematics + at least 5 other subjects.
@@ -43,10 +56,22 @@ Also in `curriculum.json`.
   links to utbildningsinfo.se and tells the pupil to check their region's gymnasieantagning.
 
 ## Privacy
+
 Nothing leaves the device. The grades in Räknaren are kept in `localStorage` (the app says so, with a
 "Rensa" button); stars and the sound setting too. Play data via Skolappar's `kotten.js` snippet only
 (`round_start`, `level`, `hint`, `round_done`, `sound_off`).
 
 ## Files
+
 `index.html` (screens, teacher info), `app.js` (content and stations), `core.js` (the starter's engine,
 unchanged), `style.css`, `icon.svg`, `manifest.webmanifest`, `card.png` (catalogue card).
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
